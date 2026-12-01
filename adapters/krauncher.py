@@ -69,6 +69,10 @@ def stand_fields(assay: dict, ladder: dict) -> dict:
         # the GPU's own part per card: the ladder adds the host part h flat to every
         # card's compute, so the GPU ratio is (ratio x c - h) / (c - h)
         "compute_ratio": {r["gpu_id"]: (r["compute_ratio"] * c - h) / (c - h) for r in ladder["rows"]},
+        # the whole compute phase (the GPU's own time and the host part h) and the ladder's
+        # ratio of it per card: for a measurement that times the whole task run, not the GPU
+        "compute_phase_sec": c,
+        "compute_phase_ratio": {r["gpu_id"]: r["compute_ratio"] for r in ladder["rows"]},
     }
 
 

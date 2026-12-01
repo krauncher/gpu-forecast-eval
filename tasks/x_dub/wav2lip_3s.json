@@ -1,0 +1,35 @@
+{
+  "task": "x_dub/wav2lip_3s",
+  "fields": {
+    "workload_type": "gan",
+    "mode": "inference",
+    "framework": "pytorch",
+    "precision": "fp32",
+    "params_billions": 0.0363,
+    "batch_size": 128,
+    "steps": 1,
+    "inference_engine": null,
+    "cpu_only": false
+  },
+  "sources": {
+    "classification": "labelled from the task code, 2026-11-27. workload_type gan: a convolutional generator trained adversarially, run forward (inference: gan_inference in the analyzer's tree). params_billions: models.Wav2Lip counted, 36.3 M (the paper's table: ~36M); the face detector S3FD (22.5 M) not counted. batch_size 128, steps 1: one generator call holds the 75 frames (wav2lip_batch_size 128); the face detector runs 5 batches of 16 frames before it. precision fp32: the code sets no dtype. Work counted on meta tensors / CPU: generator 0.595 TFLOP for 75 frames, S3FD 12.5 TFLOP for 75 frames at 512x512 (2.662 per 16 frames): the detector is ~95 % of the GPU work"
+  },
+  "measurements": [
+    {
+      "id": "x-dub-2026",
+      "independent": true,
+      "source": "He et al. (Tsinghua University, Kling Team Kuaishou Technology), arXiv 2512.25066v2 (24 Mar 2026), 'From Inpainting to Editing: Unlocking Robust Mask-Free Visual Dubbing via Generative Bootstrapping', Appendix E, Table 9 'Inference time comparison on a single A100 GPU. All diffusion models use 50 steps. The task is to process a 3-second, 25 fps video.'; Wav2Lip row: GAN, ~36M, ~1s",
+      "date": "arXiv v2 2026-03-24",
+      "hardware": "one A100 (memory size and form factor not stated); host, driver and library versions not stated",
+      "anchor_gpu": "a100_sxm_80",
+      "anchor_compute_sec": 1,
+      "anchor_compute_sec_note": "published time taken as the compute time: external sources are treated as pure compute time (stand convention, 2026-10-23); the table gives an approximate value ('~'). Input clip not published: the task uses the LatentSync demo cut to 3 s, 512x512",
+      "compute_ratio": {
+        "a100_sxm_80": 1.0
+      },
+      "compute_ratio_note": "one GPU in the source; 'A100' taken as the 80 GB SXM card (not stated)",
+      "vram_gb_at_most": 80,
+      "vram_gb_at_most_note": "the run completed on an A100; 'A100' taken as the 80 GB SXM card (not stated)"
+    }
+  ]
+}

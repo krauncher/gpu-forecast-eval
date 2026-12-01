@@ -1,0 +1,47 @@
+{
+  "task": "faster_qwen3_tts/qwen3_tts_1_7b_clone_baseline",
+  "fields": {
+    "workload_type": "tts",
+    "mode": "inference",
+    "framework": "pytorch",
+    "precision": "bf16",
+    "params_billions": 2.099,
+    "batch_size": 1,
+    "cpu_only": false
+  },
+  "sources": {
+    "classification": "labelled from the task code, 2026-12-01. workload_type tts: text to speech (voice cloning), an autoregressive model over codec frames (12 Hz) with the codec's decoder; the stand's vocabulary has no TTS kinds, so `tts`. precision bf16: from_pretrained dtype=torch.bfloat16. params_billions: the Hub's safetensors count of Qwen/Qwen3-TTS-12Hz-1.7B-Base at fd4b254 (model.safetensors 1 928 677 440, BF16) + speech_tokenizer/model.safetensors 170 557 441 (F32, counted from its header) = 2 099 234 881. batch_size 1: one text per generate_voice_clone call. inference_engine left out: the qwen-tts package (the model's own code on transformers)"
+  },
+  "measurements": [
+    {
+      "id": "faster-qwen3-tts-blog-2026-02",
+      "independent": true,
+      "source": "github.com/andimarafioti/faster-qwen3-tts BLOG.md, '### 1.7B Model' table, 'Baseline RTF' column (rows added in commit c62a7a4, 2026-02-17); script baseline_bench.py of that commit, MODEL_SIZE=1.7B",
+      "date": "2026-02-17",
+      "hardware": "RTX 4090 (PyTorch 2.10.0+cu128) and H100 80GB HBM3 (PyTorch 2.10.0+cu128), per the BLOG's footer; qwen-tts from the community Qwen3-TTS-streaming fork (pyproject at c62a7a4), transformers>=4.57; hosts and driver not stated",
+      "anchor_gpu": "rtx_4090",
+      "compute_ratio": {
+        "rtx_4090": 1.0,
+        "h100_sxm": 2.237
+      },
+      "compute_ratio_note": "time of one generate_voice_clone call = audio / RTF; the same text and the same sampling on both cards, so time[H100] / time[4090] = RTF[4090] / RTF[H100] = 1.32 / 0.59 (the seconds of audio are sampled and not published: equal in expectation). 'H100 80GB HBM3' is the SXM card (the PCIe card has HBM2e). The table's RTF is a single number per card: the runs behind it are not stated",
+      "vram_gb_at_most": 24,
+      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB)"
+    },
+    {
+      "id": "faster-qwen3-tts-readme-2026-02-25",
+      "independent": true,
+      "source": "github.com/andimarafioti/faster-qwen3-tts README.md, '### 1.7B Model' table, 'Baseline RTF' column: RTX 4090 row from commit 7e94b8d ('Remove non-streaming benchmark and update RTX 4090 table'), H100 row from commit 9070338 ('Update H100 benchmark numbers'), both 2026-02-25; script benchmarks/baseline.py at 7e94b8d, MODEL_SIZE=1.7B",
+      "date": "2026-02-25",
+      "hardware": "RTX 4090 and H100 80GB HBM3; qwen-tts>=0.1.1 (the official package, pyproject at 7e94b8d; its 0.1.1 pins transformers==4.57.3), torch>=2.1; PyTorch version, hosts and driver of this set not stated",
+      "anchor_gpu": "rtx_4090",
+      "compute_ratio": {
+        "rtx_4090": 1.0,
+        "h100_sxm": 1.868
+      },
+      "compute_ratio_note": "as in faster-qwen3-tts-blog-2026-02: 0.82 / 0.439. The same author's set a week later on the official package gives RTFs 0.62x (4090) and 0.74x (H100) of the BLOG's: both sets are kept as published (Ilya, 2026-12-01). The README's prose still cites the BLOG's H100 0.59",
+      "vram_gb_at_most": 24,
+      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB); the same script's 1.7B also ran on a Tesla T4 16GB (README row of commit a33b0cb, 2026-06-13, another stack)"
+    }
+  ]
+}

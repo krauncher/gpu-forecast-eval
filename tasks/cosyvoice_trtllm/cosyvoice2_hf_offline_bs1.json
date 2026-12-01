@@ -1,0 +1,35 @@
+{
+  "task": "cosyvoice_trtllm/cosyvoice2_hf_offline_bs1",
+  "fields": {
+    "workload_type": "tts",
+    "mode": "inference",
+    "framework": "pytorch",
+    "precision": "fp32",
+    "params_billions": 0.907,
+    "batch_size": 1,
+    "inference_engine": "transformers",
+    "cpu_only": false
+  },
+  "sources": {
+    "classification": "labelled from the task code, 2026-12-01. workload_type tts: zero-shot text to speech (an autoregressive LLM over speech tokens, a flow-matching Token2Wav, HiFT vocoder); the stand's vocabulary has no TTS kinds. precision fp32: the LLM (Qwen2, 89 % of the published time: llm 39.26 of 44.31 s) loaded with dtype float32; the flow runs fp16 (TensorRT estimator, autocast), HiFT fp32. params_billions: the LLM 641 794 560 (Hub safetensors count of yuekai/cosyvoice2_llm at 030f740) + flow.pt 450.6 MB, hift.pt 83.4 MB, campplus.onnx 28.3 MB, speech_tokenizer_v2.onnx 496.1 MB of FunAudioLLM/CosyVoice2-0.5B at eec1ae6 taken as fp32 (/4): 0.113 + 0.021 + 0.007 + 0.124 B; total 0.907 B (the .pt/.onnx counts approximate). batch_size 1: one pair per generate call. inference_engine transformers: the LLM by AutoModelForCausalLM.generate"
+  },
+  "measurements": [
+    {
+      "id": "cosyvoice-trtllm-readme-2025-09",
+      "independent": true,
+      "source": "github.com/FunAudioLLM/CosyVoice commit cc19918 (2025-09-08), runtime/triton_trtllm/README.md, table 'Offline Inference Mode: Hugginface LLM V.S. TensorRT-LLM', row 'HF | 1 | 39.26 | 44.31 | 0.2494' (llm_time_seconds, total_time_seconds, RTF); 26 pairs of yuekai/seed_tts_cosy2 wenetspeech4tts, ~170 s of audio (README); run.sh stage 6 with backend=hf",
+      "date": "2025-09-08",
+      "hardware": "one NVIDIA L20 (48 GB); TensorRT engines built for it (token2wav.py: gpu='l20'); host, driver and library versions not stated (the triton image of the README: soar97/triton-cosyvoice)",
+      "anchor_gpu": "l20",
+      "anchor_compute_sec": 132.93,
+      "anchor_compute_sec_note": "3 rounds over the 26 pairs (offline_inference.py:363) x 44.31 s, the round the table gives (the log of each round overwrites the previous: the last, warm). The first round's own time is not published: it includes the CUDA warm-up, so 132.93 s is a lower bound of the three. Audio of a round: 44.31 / 0.2494 = 177.7 s",
+      "anchor_time_kind": "compute_phase",
+      "compute_ratio": {
+        "l20": 1.0
+      },
+      "compute_ratio_note": "one GPU in the source",
+      "vram_gb_at_most": 48,
+      "vram_gb_at_most_note": "the run completed on an L20 (48 GB)"
+    }
+  ]
+}

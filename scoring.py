@@ -58,10 +58,15 @@ def anchor_time(meas: dict, got: dict) -> tuple[float, float] | None:
     Measured: `anchor_compute_sec` of the set (a published benchmark gives it
     as work / throughput). Forecast: the service's compute time on the
     reference card times its own ratio for the anchor GPU. None when either
-    side is missing.
+    side is missing. A set whose time is the whole task run (`anchor_time_kind`
+    "compute_phase": host work such as preprocessing included) is compared with
+    the service's whole compute phase, not with the GPU's own time.
     """
     m, anchor = meas.get("anchor_compute_sec"), meas.get("anchor_gpu") or REFERENCE_GPU
-    ref, ratio = got.get("compute_sec"), (got.get("compute_ratio") or {}).get(anchor)
+    if meas.get("anchor_time_kind") == "compute_phase":
+        ref, ratio = got.get("compute_phase_sec"), (got.get("compute_phase_ratio") or {}).get(anchor)
+    else:
+        ref, ratio = got.get("compute_sec"), (got.get("compute_ratio") or {}).get(anchor)
     if not m or not ref or not ratio:
         return None
     return m, ref * ratio

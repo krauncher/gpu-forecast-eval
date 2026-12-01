@@ -157,6 +157,7 @@ Published benchmarks (`tasks/<source>/`, independent measurements):
 | `wan_video/wan22_ti2v_5b_t2v_720p` | Wan2.2 TI2V-5B text-to-video, 720p, one RTX 4090; the same table |
 | `pytorch_blog/sdxl_bf16_a100` | SDXL text-to-image, BF16, SDPA; PyTorch blog "Accelerating Generative AI Part III: Diffusion, Fast" (A100 80 GB) |
 | `runcrate/sdxl_fp16_bs1` | SDXL text-to-image, FP16, eager, batch 1; Runcrate "SDXL images per dollar on four GPUs" (RTX A6000, L40S, RTX 5090, H100 PCIe) |
+| `x_dub/latentsync15_3s`, `wav2lip_3s` | lip-sync of a 3-second, 25 fps clip: LatentSync 1.5 (UNet diffusion, 50 steps, FP16) and Wav2Lip (GAN, FP32); X-Dub paper, arXiv 2512.25066v2, Table 9 (one A100) |
 
 ## Adding a task
 
