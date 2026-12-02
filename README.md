@@ -85,9 +85,11 @@ latest result of every task, per service:
 forecast time
 (request to normalised forecast, measured by the stand), classification /
 assay fields (match per field), reference-card time (centre, typical
-deviation, inside the issued spread), compute time on a set's anchor GPU (the GPU's own time: the compute phase
+deviation, inside the issued spread), the GPU part on a set's anchor GPU (the GPU's own time: the compute phase
 without the host part of the calls, which is the same on every card — what
-published benchmarks time),
+published benchmarks time), the host part (a range from the reference host up;
+checked where the source gives the call and the GPU time, for information
+elsewhere; a set timing only the whole call is compared as a whole),
 VRAM (centre, forecasts below the
 measured peak) and the ladder (error per GPU, rank correlation of the card
 order, time regret of the GPU picked as fastest).

@@ -184,6 +184,8 @@ measured values:
 | `min_vram_gb` | `assay.requirements.min_vram_gb` | peak VRAM of the run, GB |
 | `compute_ratio` | ladder `compute_ratio` per `gpu_id`, on the GPU's own part (the host part of the calls, compute phase − `work.gpu_sec`, is flat across cards) | the GPU's own time on the GPU / on the reference card, without download, setup, warm-up and the host part |
 | `anchor_compute_sec` | the GPU's own time on `anchor_gpu` (from `work.gpu_sec` and the ladder) | compute time on the anchor GPU, e.g. work / published throughput |
+| `call_sec` | the host part: `call_sec[g]` − `anchor_compute_sec` × `compute_ratio[g]` against the forecast range (reference host up to the spread of the whole time: compute phase − `work.gpu_sec` … + (`spread.factor` − 1) × `work.reference_sec`) | per GPU, the published whole call, where the same source also gives the GPU's own time |
+| `anchor_time_kind` | `compute_phase`: the source times only the whole call; `anchor_compute_sec` is compared with the whole compute phase (GPU + host on the reference host) | left out otherwise |
 | `vram_gb_at_most` | `assay.requirements.min_vram_gb` | an upper bound: the run completed on a card of that memory |
 
 A task can carry several measurement sets (own runs, published results, a
