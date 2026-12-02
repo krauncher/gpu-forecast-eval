@@ -72,6 +72,18 @@ def anchor_time(meas: dict, got: dict) -> tuple[float, float] | None:
     return m, ref * ratio
 
 
+def host_parts(meas: dict, got: dict) -> list[tuple[str, float, float, float]]:
+    """(gpu_id, measured host part, forecast low, forecast high) of the cards whose
+    whole call is published (`call_sec`) beside the GPU's own time: host part =
+    call_sec[g] - anchor_compute_sec x compute_ratio[g]. The forecast range is the
+    same on every card. Empty when the set has no such pair or the service no range."""
+    rng, gpu = got.get("host_sec"), meas.get("anchor_compute_sec")
+    if not rng or not gpu:
+        return []
+    return [(g, t - gpu * meas["compute_ratio"][g], rng[0], rng[1])
+            for g, t in (meas.get("call_sec") or {}).items()]
+
+
 # Status of a forecast value against what was measured: "good" (accurate),
 # "warning" (a noticeable miss), "critical" (a problem). Thresholds on
 # |log(forecast / measured)|; the report states them.

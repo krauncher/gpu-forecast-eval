@@ -20,14 +20,20 @@
       "date": "2026-02-17",
       "hardware": "RTX 4090 (PyTorch 2.10.0+cu128) and H100 80GB HBM3 (PyTorch 2.10.0+cu128), per the BLOG's footer; qwen-tts from the community Qwen3-TTS-streaming fork (pyproject at c62a7a4), transformers>=4.57; hosts and driver not stated",
       "anchor_gpu": "rtx_4090",
+      "anchor_compute_sec": 6.24,
+      "anchor_compute_sec_note": "the GPU's own time, an estimate: the 'CUDA Graphs RTF' column, the same call with the kernel-launch overhead removed (static cache, masked attention: not the same kernels as the baseline's), BLOG.md at 7e94b8d, '### 1.7B Model' table (at c62a7a4 the 4090 and H100 cells were 'TBD'; the BLOG's prose cites 5.56 / 4.19, the table is used). Seconds of audio / RTF: 3 calls x 10.08 s / 4.85. The audio is sampled and not published; 10.08 s is derived from the text: 163 characters x 0.062 s (the analyzer's rule, TTS_AUDIO_SEC_PER_CHAR) x 12.5 frames/s = 126 frames. The same rule stands in the forecast, so the length nearly cancels in forecast / measured; it is not checked here",
       "compute_ratio": {
         "rtx_4090": 1.0,
-        "h100_sxm": 2.237
+        "h100_sxm": 1.219
       },
-      "compute_ratio_note": "time of one generate_voice_clone call = audio / RTF; the same text and the same sampling on both cards, so time[H100] / time[4090] = RTF[4090] / RTF[H100] = 1.32 / 0.59 (the seconds of audio are sampled and not published: equal in expectation). 'H100 80GB HBM3' is the SXM card (the PCIe card has HBM2e). The table's RTF is a single number per card: the runs behind it are not stated",
+      "compute_ratio_note": "GPU part: RTF[4090] / RTF[H100] of the 'CUDA Graphs RTF' column = 4.85 / 3.98; the same text and sampling on both cards (the seconds of audio equal in expectation). 'H100 80GB HBM3' is the SXM card (the PCIe card has HBM2e). One number per card: the runs behind it are not stated",
+      "call_sec": {
+        "rtx_4090": 22.91,
+        "h100_sxm": 51.25
+      },
+      "call_sec_note": "the whole call, 'Baseline RTF' column: 3 x 10.08 s / 1.32 (RTX 4090), / 0.59 (H100); host part = call_sec - the GPU's own time",
       "vram_gb_at_most": 24,
-      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB)",
-      "anchor_time_kind": "compute_phase"
+      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB)"
     },
     {
       "id": "faster-qwen3-tts-readme-2026-02-25",
@@ -36,14 +42,20 @@
       "date": "2026-02-25",
       "hardware": "RTX 4090 and H100 80GB HBM3; qwen-tts>=0.1.1 (the official package, pyproject at 7e94b8d; its 0.1.1 pins transformers==4.57.3), torch>=2.1; PyTorch version, hosts and driver of this set not stated",
       "anchor_gpu": "rtx_4090",
+      "anchor_compute_sec": 7.17,
+      "anchor_compute_sec_note": "the GPU's own time, an estimate: the 'CUDA Graphs RTF' column, the same call with the kernel-launch overhead removed (static cache, masked attention: not the same kernels as the baseline's), README.md, '### 1.7B Model' table: RTX 4090 row from 7e94b8d, H100 row from 9070338. Seconds of audio / RTF: 3 calls x 10.08 s / 4.22. The audio is sampled and not published; 10.08 s is derived from the text: 163 characters x 0.062 s (the analyzer's rule, TTS_AUDIO_SEC_PER_CHAR) x 12.5 frames/s = 126 frames. The same rule stands in the forecast, so the length nearly cancels in forecast / measured; it is not checked here",
       "compute_ratio": {
         "rtx_4090": 1.0,
-        "h100_sxm": 1.868
+        "h100_sxm": 1.277
       },
-      "compute_ratio_note": "as in faster-qwen3-tts-blog-2026-02: 0.82 / 0.439. The same author's set a week later on the official package gives RTFs 0.62x (4090) and 0.74x (H100) of the BLOG's: both sets are kept as published (Ilya, 2026-12-01). The README's prose still cites the BLOG's H100 0.59",
+      "compute_ratio_note": "GPU part: RTF[4090] / RTF[H100] of the 'CUDA Graphs RTF' column = 4.22 / 3.304; the same text and sampling on both cards (the seconds of audio equal in expectation). 'H100 80GB HBM3' is the SXM card (the PCIe card has HBM2e). One number per card: the runs behind it are not stated. The same author's set a week later on the official package gives baseline RTFs 0.62x (4090) and 0.74x (H100) of the BLOG's: both sets are kept as published (Ilya, 2026-12-01)",
+      "call_sec": {
+        "rtx_4090": 36.88,
+        "h100_sxm": 68.88
+      },
+      "call_sec_note": "the whole call, 'Baseline RTF' column: 3 x 10.08 s / 0.82 (RTX 4090), / 0.439 (H100); host part = call_sec - the GPU's own time",
       "vram_gb_at_most": 24,
-      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB); the same script's 1.7B also ran on a Tesla T4 16GB (README row of commit a33b0cb, 2026-06-13, another stack)",
-      "anchor_time_kind": "compute_phase"
+      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB); the same script's 1.7B also ran on a Tesla T4 16GB (README row of commit a33b0cb, 2026-06-13, another stack)"
     }
   ]
 }

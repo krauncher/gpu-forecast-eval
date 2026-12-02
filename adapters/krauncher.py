@@ -72,6 +72,9 @@ def stand_fields(assay: dict, ladder: dict) -> dict:
         # the whole compute phase (the GPU's own time and the host part h) and the ladder's
         # ratio of it per card: for a measurement that times the whole task run, not the GPU
         "compute_phase_sec": c,
+        # the host part, the same on every card: from the reference host's up to the
+        # spread of the whole time over the hosts (both are in the assay)
+        "host_sec": [h, h + max(0.0, (w["spread"]["factor"] or 1.0) - 1) * w["reference_sec"]],
         "compute_phase_ratio": {r["gpu_id"]: r["compute_ratio"] for r in ladder["rows"]},
     }
 
@@ -82,7 +85,7 @@ class KrauncherAdapter(ServiceInterface):
     def capabilities(self) -> set[str]:
         return {"workload_type", "mode", "framework", "inference_engine", "precision", "model_name",
                 "params_billions", "batch_size", "epochs", "steps", "dataset_samples", "seq_len",
-                "cpu_only", "min_vram_gb", "reference_sec", "compute_sec", "spread_factor", "compute_ratio"}
+                "cpu_only", "min_vram_gb", "reference_sec", "compute_sec", "host_sec", "spread_factor", "compute_ratio"}
 
     async def forecast(self, task: Task) -> Forecast:
         mod = task.variant(self.name)

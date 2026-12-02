@@ -18,7 +18,7 @@ from pathlib import Path
 
 from adapters import ADAPTERS
 from models import Forecast, Task
-from scoring import MEASURED, REFERENCE_GPU, anchor_time, ladder_pairs, matches
+from scoring import MEASURED, REFERENCE_GPU, anchor_time, host_parts, ladder_pairs, matches
 
 ROOT = Path(__file__).parent
 
@@ -34,6 +34,8 @@ def compare(fc: Forecast, task: Task, caps: set[str], mid: str | None = None) ->
         "passport": {f: [meas.get(f), got.get(f)] for f in ("reference_sec", "min_vram_gb") if f in caps},
         "vram_at_most": [meas.get("vram_gb_at_most"), got.get("min_vram_gb")],
         "anchor_time": anchor_time(meas, got),
+        "host_parts": host_parts(meas, got),
+        "host_sec": got.get("host_sec"),
         "compute_ratio": {g: list(v) for g, v in ladder_pairs(meas, got.get("compute_ratio")).items()},
     }
 
@@ -60,6 +62,10 @@ async def main(name: str, service: str, mid: str | None) -> None:
     if cmp["anchor_time"]:
         m, f = cmp["anchor_time"]
         print(f"{'compute_sec on ' + (anchor or REFERENCE_GPU):<30}{m:>8.1f}{f:>16.1f}  x{f / m:.2f}")
+    if cmp["host_sec"]:
+        print("host part, forecast: {:.1f} .. {:.1f} s".format(*cmp["host_sec"]))
+    for g, m, lo, hi in cmp["host_parts"]:
+        print(f"  {g:<20}measured {m:.1f}  {'inside' if lo <= m <= hi else 'outside'}")
     print("compute_ratio" + (f" (relative to {anchor})" if anchor else ""))
     for g, (r, a) in cmp["compute_ratio"].items():
         print(f"  {g:<20}{r:>16.3f}{'-' if a is None else f'{a:.3f}':>16}")
