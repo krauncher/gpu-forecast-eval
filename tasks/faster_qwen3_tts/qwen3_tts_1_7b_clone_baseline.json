@@ -26,7 +26,8 @@
       },
       "compute_ratio_note": "time of one generate_voice_clone call = audio / RTF; the same text and the same sampling on both cards, so time[H100] / time[4090] = RTF[4090] / RTF[H100] = 1.32 / 0.59 (the seconds of audio are sampled and not published: equal in expectation). 'H100 80GB HBM3' is the SXM card (the PCIe card has HBM2e). The table's RTF is a single number per card: the runs behind it are not stated",
       "vram_gb_at_most": 24,
-      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB)"
+      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB)",
+      "anchor_time_kind": "compute_phase"
     },
     {
       "id": "faster-qwen3-tts-readme-2026-02-25",
@@ -41,7 +42,8 @@
       },
       "compute_ratio_note": "as in faster-qwen3-tts-blog-2026-02: 0.82 / 0.439. The same author's set a week later on the official package gives RTFs 0.62x (4090) and 0.74x (H100) of the BLOG's: both sets are kept as published (Ilya, 2026-12-01). The README's prose still cites the BLOG's H100 0.59",
       "vram_gb_at_most": 24,
-      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB); the same script's 1.7B also ran on a Tesla T4 16GB (README row of commit a33b0cb, 2026-06-13, another stack)"
+      "vram_gb_at_most_note": "the run completed on an RTX 4090 (24 GB); the same script's 1.7B also ran on a Tesla T4 16GB (README row of commit a33b0cb, 2026-06-13, another stack)",
+      "anchor_time_kind": "compute_phase"
     }
   ]
 }

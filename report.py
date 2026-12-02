@@ -203,7 +203,9 @@ def analyze(results: dict, descs: dict, measurement: str | None = None) -> dict:
             # 4. ladder
             lrows, cells, all_err, uncovered, anchors = [], {}, [], [], {}
             for t in have:
-                full = ladder_pairs(meas(t), rs[t]["fields"].get("compute_ratio"))
+                # a set that times the whole call is compared with the whole compute phase
+                full = ladder_pairs(meas(t), rs[t]["fields"].get(
+                    "compute_phase_ratio" if meas(t).get("anchor_time_kind") == "compute_phase" else "compute_ratio"))
                 if not full:
                     continue
                 if meas(t).get("anchor_gpu"):
