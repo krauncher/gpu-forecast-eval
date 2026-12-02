@@ -23,6 +23,7 @@
       "anchor_gpu": "l40s",
       "anchor_compute_sec": 3.48,
       "anchor_compute_sec_note": "seconds per image over 8 timed images after a warm-up; published time taken as the compute time: external sources are treated as pure compute time, as benchmarks are usually profiled (stand convention, 2026-10-23)",
+      "anchor_time_kind": "compute_phase",
       "compute_ratio": {
         "l40s": 1.0,
         "rtx_a6000": 1.664,

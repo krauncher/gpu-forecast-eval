@@ -23,6 +23,7 @@
       "anchor_gpu": "rtx_4090",
       "anchor_compute_sec": 261.4,
       "anchor_compute_sec_note": "time on RTX 4090; published time taken as the compute time: external sources are treated as pure compute time, as benchmarks are usually profiled (stand convention, 2026-10-23)",
+      "anchor_time_kind": "compute_phase",
       "compute_ratio": {
         "rtx_4090": 1.0
       },

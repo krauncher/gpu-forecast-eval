@@ -176,6 +176,10 @@ def analyze(results: dict, descs: dict, measurement: str | None = None) -> dict:
                                        "measured": _r(at[0], 1), "forecast": _r(at[1], 1),
                                        "ratio": _r(at[1] / at[0]), "status": time_status(at[1], at[0]),
                                        "host_forecast": [round(x, 1) for x in host] if host else None})
+                    if key == "whole_call" and host:   # the whole time as a range: the host part's range on top
+                        hi = at[1] + host[1] - host[0]
+                        parts[key][-1].update(range=[round(at[1], 1), round(hi, 1)], result="inside" if at[1] <= at[0] <= hi
+                                              else "below" if at[0] < at[1] else "above")
             for key, rows in parts.items():
                 if rows:
                     ms[key] = {"centre": _r(_gm([x["ratio"] for x in rows])),
@@ -221,9 +225,7 @@ def analyze(results: dict, descs: dict, measurement: str | None = None) -> dict:
             # 4. ladder
             lrows, cells, all_err, uncovered, anchors = [], {}, [], [], {}
             for t in have:
-                # a set that times the whole call is compared with the whole compute phase
-                full = ladder_pairs(meas(t), rs[t]["fields"].get(
-                    "compute_phase_ratio" if meas(t).get("anchor_time_kind") == "compute_phase" else "compute_ratio"))
+                full = ladder_pairs(meas(t), rs[t]["fields"].get("compute_ratio"))
                 if not full:
                     continue
                 if meas(t).get("anchor_gpu"):
@@ -332,7 +334,7 @@ def headline_tiles(svc: dict, th: dict) -> list[tuple[str, str, str, str | None]
     wc = rows("whole_call")
     if wc:
         typ = _typ([x["ratio"] for x in wc])
-        out.append(("Whole call, typical deviation", _x(typ), f"GPU + host on the reference host · {len(wc)} tasks",
+        out.append(("Whole call, typical deviation", _x(typ), f"in range {sum(x.get('result') == 'inside' for x in wc)}/{len(wc)} · GPU + host",
                     _band(typ, th["time_good"], th["time_warning"])))
     vr = rows("vram")
     if vr:
@@ -399,10 +401,12 @@ def _md_time(m: dict) -> list[str]:
         L += [f"##### {title}", "",
               f"centre x{x['centre']}, typical deviation x{x['typical_deviation']}, "
               f"within x{TIME_GOOD}: {x['good']}/{x['n']}", "",
-              "| task | GPU | measured, s | forecast, s | forecast / measured | status | host part, forecast, s |",
-              "|---|---|---|---|---|---|---|"]
+              "| task | GPU | measured, s | forecast, s | forecast / measured | status | host part, forecast, s |"
+              + (" forecast range, s | measured |" if key == "whole_call" else ""),
+              "|---|---|---|---|---|---|---|" + ("---|---|" if key == "whole_call" else "")]
         L += [f"| {r['task']} | {r['gpu']} | {r['measured']} | {r['forecast']} | x{r['ratio']} | {r['status']} | "
-              f"{_rng(r['host_forecast'])} |" for r in x["tasks"]]
+              f"{_rng(r['host_forecast'])} |" + (f" {_rng(r.get('range'))} | {r.get('result', '–')} |" if key == "whole_call" else "")
+              for r in x["tasks"]]
         L.append("")
     if "host_part" in m:
         x = m["host_part"]
@@ -456,7 +460,8 @@ TIME_NOTE = ("A task's time is forecast in two parts. GPU part: the card's own t
              "the same on every card, given as a range from the reference host up; checked against the measured "
              "host part (whole call minus GPU time) where the source publishes both, otherwise shown for information. "
              "A range from 0.0 means the forecast has no host part of its own, or one below 0.1 s: its upper end is "
-             "then the spread of the whole time, not a host part. A source that times only the whole call is compared with the whole forecast.")
+             "then the spread of the whole time, not a host part. A source that times only the whole call (images, video) is compared with the whole forecast, GPU + host, "
+             "as a range.")
 
 
 def render_md(rep: dict) -> str:
@@ -593,10 +598,11 @@ def _html_time(m: dict, th: dict) -> list[str]:
         P.append(f'<p class="note">{title}: centre {_x(at["centre"])}, typical deviation '
                  f'{_x(at["typical_deviation"])}, within x{th["time_good"]}: {at["good"]}/{at["n"]}.</p>')
         P.append(_tbl(["task", "GPU", "measured, s", "forecast, s", "forecast / measured", "status",
-                       "host part, forecast, s"],
+                       "host part, forecast, s"] + (["forecast range, s", "measured"] if key == "whole_call" else []),
                       [[e(x["task"]), e(x["gpu"]), str(x["measured"]), str(x["forecast"]), _x(x["ratio"]),
                         _st(x["status"]), f'<span class="muted">{_rng(x["host_forecast"])}</span>']
-                       for x in at["tasks"]], frozenset({2, 3, 4, 6})))
+                       + ([_rng(x.get("range")), e(x.get("result", "–"))] if key == "whole_call" else [])
+                       for x in at["tasks"]], frozenset({2, 3, 4, 6, 7})))
     if "host_part" in m:
         hp = m["host_part"]
         P.append(f'<p class="note">Host part (measured: whole call minus the GPU\'s time): inside the forecast '
