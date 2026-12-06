@@ -19,10 +19,12 @@ OPTIONS = dict(
     stream_stderr=True,
 )
 
-KWARGS = dict(num_utterances=3, max_new_tokens=512)
+# max_new_tokens: the text's length in frames (12.5 a second), not the source's guard of 512
+# (see the neutral task's docstring)
+KWARGS = dict(num_utterances=3, max_new_tokens=126)
 
 
-def qwen3_tts_clone(num_utterances: int = 3, max_new_tokens: int = 512):
+def qwen3_tts_clone(num_utterances: int = 3, max_new_tokens: int = 126):
     import time
 
     import torch

@@ -27,12 +27,19 @@ Differences from the source, none of which changes the measured work: the TTFA s
 (lines 30-60) is left out: it does not enter the RTF and differs between the two sets
 (streaming first chunk with the fork, 5 full calls with the official package); the
 prompt audio by its raw URL at commit 7e94b8d instead of the checkout's file.
+One difference that changes the call: max_new_tokens 126 in place of the source's 512, the
+length of the text (163 characters x 0.062 s x 12.5 frames/s), as the expected values take it
+(Ilya, 2026-12-06). The source's cap of 512 ('~42s of audio') is a guard: its baseline.py notes
+that the stock generate_voice_clone often never produces EOS, especially with 1.7B, and a run of
+this task with 512 on an RTX 4090 generated 511 frames in all 6 calls (cas-client
+other/qwen3_tts_1_7b_stand_check.py, 2026-12-06).
 """
 
-KWARGS = {"num_utterances": 3, "max_new_tokens": 512}
+# max_new_tokens: the text's length in frames (12.5 a second), not the source's guard of 512
+KWARGS = {"num_utterances": 3, "max_new_tokens": 126}
 
 
-def qwen3_tts_clone(num_utterances: int = 3, max_new_tokens: int = 512):
+def qwen3_tts_clone(num_utterances: int = 3, max_new_tokens: int = 126):
     # requires: pip install qwen-tts
     import time
     import urllib.request
