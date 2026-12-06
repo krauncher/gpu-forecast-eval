@@ -12,7 +12,7 @@
     "cpu_only": false
   },
   "sources": {
-    "classification": "labelled from the task code, 2026-11-27. workload_type video_diffusion_inference: a UNet video diffusion (16-frame chunks, motion modules), its output a video (Ilya, 2026-11-29). params_billions: the U-Net built from configs/unet/stage2.yaml counted on meta tensors, 1267 M (the paper's table: ~816M; VAE, Whisper tiny, face detector not counted). steps: 5 U-Net chunks (ceil(75 / 16)) x 50 DDIM steps, each a CFG batch of 2. precision fp16: scripts/inference.py:34-35 on compute capability > 7. inference_engine diffusers: the repository's own pipeline (LipsyncPipeline) on diffusers components (Ilya, 2026-11-29)"
+    "classification": "labelled from the task code, 2026-11-27. workload_type video_diffusion_inference: a UNet video diffusion (16-frame chunks, motion modules), its output a video (decided 2026-11-29). params_billions: the U-Net built from configs/unet/stage2.yaml counted on meta tensors, 1267 M (the paper's table: ~816M; VAE, Whisper tiny, face detector not counted). steps: 5 U-Net chunks (ceil(75 / 16)) x 50 DDIM steps, each a CFG batch of 2. precision fp16: scripts/inference.py:34-35 on compute capability > 7. inference_engine diffusers: the repository's own pipeline (LipsyncPipeline) on diffusers components (decided 2026-11-29)"
   },
   "measurements": [
     {
@@ -23,7 +23,7 @@
       "hardware": "one A100 (memory size and form factor not stated); host, driver and library versions not stated",
       "anchor_gpu": "a100_sxm_80",
       "anchor_compute_sec": 30,
-      "anchor_compute_sec_note": "published time of the whole task run, not the GPU's own time (decided 2026-11-28): compared with the forecast of the compute phase (anchor_time_kind), host work of the pipeline included (face detection and alignment, frame restoring). The check run of 2026-11-28 on one A100-SXM4-40GB (cas-client other/latentsync_stand_variants.py) gave 34.8 s for the whole call of LatentSync 1.5 at 256, 24.8 s of it the GPU's own time; 1.6 at 512 took 108.4 s (58.7 s with DeepCache), not the published ~30 s: 1.5 (resolution 256) without DeepCache is the configuration. The table gives an approximate value ('~'). Input clip not published: the task uses the LatentSync demo cut to 3 s, 512x512",
+      "anchor_compute_sec_note": "published time of the whole task run, not the GPU's own time (decided 2026-11-28): compared with the forecast of the compute phase (anchor_time_kind), host work of the pipeline included (face detection and alignment, frame restoring). The check run of 2026-11-28 on one A100-SXM4-40GB (a Krauncher check run) gave 34.8 s for the whole call of LatentSync 1.5 at 256, 24.8 s of it the GPU's own time; 1.6 at 512 took 108.4 s (58.7 s with DeepCache), not the published ~30 s: 1.5 (resolution 256) without DeepCache is the configuration. The table gives an approximate value ('~'). Input clip not published: the task uses the LatentSync demo cut to 3 s, 512x512",
       "anchor_time_kind": "compute_phase",
       "compute_ratio": {
         "a100_sxm_80": 1.0

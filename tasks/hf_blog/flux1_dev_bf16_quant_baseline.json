@@ -1,0 +1,34 @@
+{
+  "task": "hf_blog/flux1_dev_bf16_quant_baseline",
+  "fields": {
+    "workload_type": "image_diffusion_inference",
+    "mode": "inference",
+    "framework": "pytorch",
+    "inference_engine": "diffusers",
+    "precision": "bf16",
+    "params_billions": 11.9,
+    "batch_size": 1,
+    "cpu_only": false
+  },
+  "sources": {
+    "classification": "labelled from the task code, 2026-11-24 (params_billions: the FLUX.1-dev transformer, 11.90 B counted on meta tensors from the config; text encoders and VAE not counted, as for SDXL's UNet); inference_engine diffusers: FluxPipeline"
+  },
+  "measurements": [
+    {
+      "id": "hf-blog-diffusers-quantization",
+      "independent": true,
+      "source": "Hugging Face blog 'Exploring Quantization Backends in Diffusers' (huggingface.co/blog/diffusers-quantization), benchmark table: '| BF16 | ~31.447 GB | 36.166 GB | 12 seconds |' (Memory after loading | Peak memory | Inference time)",
+      "date": "published 2025-05-21; torch / diffusers versions not stated",
+      "hardware": "'All benchmarks performed on 1x NVIDIA H100 80GB GPU'; form factor and host not stated",
+      "anchor_gpu": "h100_sxm",
+      "anchor_compute_sec": 12.0,
+      "anchor_compute_sec_note": "'12 seconds' as rounded in the table; one image, settings of the page's only load-and-run code (1024x1024, 50 steps, guidance 3.5, max_sequence_length 512), assumed for the BF16 row; timing method not shown; published time taken as the compute time (stand convention, 2026-10-23). 'H100 80GB' taken as the SXM card",
+      "compute_ratio": {
+        "h100_sxm": 1.0
+      },
+      "compute_ratio_note": "one card in the source",
+      "min_vram_gb": 36.166,
+      "min_vram_gb_note": "'Peak memory 36.166 GB' of the BF16 row; the page's memory print is torch.cuda.max_memory_reserved() / 1024**3, so GiB of the caching allocator, not nvidia-smi (which adds the CUDA context, about 1.2-1.5 GiB on the cards Krauncher measured); assumed for the BF16 row. 'Memory after loading ~31.447 GB' is the weights of the whole pipeline"
+    }
+  ]
+}

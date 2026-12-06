@@ -29,10 +29,10 @@ Differences from the source, none of which changes the measured work: the TTFA s
 prompt audio by its raw URL at commit 7e94b8d instead of the checkout's file.
 One difference that changes the call: max_new_tokens 126 in place of the source's 512, the
 length of the text (163 characters x 0.062 s x 12.5 frames/s), as the expected values take it
-(Ilya, 2026-12-06). The source's cap of 512 ('~42s of audio') is a guard: its baseline.py notes
+(decided 2026-12-06). The source's cap of 512 ('~42s of audio') is a guard: its baseline.py notes
 that the stock generate_voice_clone often never produces EOS, especially with 1.7B, and a run of
-this task with 512 on an RTX 4090 generated 511 frames in all 6 calls (cas-client
-other/qwen3_tts_1_7b_stand_check.py, 2026-12-06).
+this task with 512 on an RTX 4090 generated 511 frames in all 6 calls (a Krauncher
+check run, 2026-12-06).
 """
 
 # max_new_tokens: the text's length in frames (12.5 a second), not the source's guard of 512

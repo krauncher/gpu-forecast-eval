@@ -20,11 +20,11 @@
     {
       "id": "krauncher-calibration-99",
       "independent": false,
-      "source": "Krauncher calibration series 99 (cas-client calibration/99_resnet152_food101_gpu_time.py, label 99_e3_b64_nw0: the same work as this task, 3 epochs x 150 batches of 64, num_workers 0), 2026-11-28, one host per card at full power. The calibrator is fitted on these runs, so this is not an independent check.",
+      "source": "Krauncher calibration runs (the same work as this task, 3 epochs x 150 batches of 64, num_workers 0), 2026-11-28, one host per card at full power. The calibrator is fitted on these runs, so this is not an independent check.",
       "date": "2026-11-28",
       "anchor_gpu": "rtx_6000_blackwell",
       "anchor_compute_sec": 39.7,
-      "anchor_compute_sec_note": "the GPU's own time of the training loop on the reference card (kernel time from profiled windows of 10 and 30 steps x the 450 steps run), DATA 99_e3_b64_nw0: 39.653 s. The host part of the loop (JPEG decode in the DataLoader) is outside it: this task's reference is pure compute, the host spread of series 18 made the wall time a poor reference",
+      "anchor_compute_sec_note": "the GPU's own time of the training loop on the reference card (kernel time from profiled windows of 10 and 30 steps x the 450 steps run): 39.653 s. The host part of the loop (JPEG decode in the DataLoader) is outside it: this task's reference is pure compute, the host spread of earlier runs made the wall time a poor reference",
       "min_vram_gb": 14.2,
       "min_vram_gb_note": "nvidia-smi memory.used peak while measuring on the reference card, 14529 MiB",
       "compute_ratio": {
@@ -33,7 +33,7 @@
         "l40s": 2.193,
         "rtx_5000_ada": 3.146
       },
-      "compute_ratio_note": "GPU time on the card / GPU time on the reference card, label 99_e3_b64_nw0: 70.985 / 86.955 / 124.749 s over 39.653 s"
+      "compute_ratio_note": "GPU time on the card / GPU time on the reference card: 70.985 / 86.955 / 124.749 s over 39.653 s"
     }
   ]
 }

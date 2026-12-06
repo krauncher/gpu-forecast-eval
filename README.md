@@ -153,6 +153,8 @@ Published benchmarks (`tasks/<source>/`, independent measurements):
 | `wan_video/wan21_t2v_14b_720p`, `wan21_i2v_14b_720p` | Wan2.1 text- / image-to-video 14B, 720p; Wan2.1 README efficiency table (A100, H100) |
 | `wan_video/wan21_t2v_1_3b_480p` | Wan2.1 text-to-video 1.3B, 480p, one RTX 4090; the same table |
 | `cogvideo/cogvideox_5b_t2v` | CogVideoX-5B text-to-video, 720x480, 49 frames, 50 steps, BF16, diffusers; THUDM/CogVideo README (A100, H100) |
+| `productionizing_diffusion/flux1_dev_bf16` | FLUX.1-dev text-to-image, 1024x1024, 28 steps, guidance 4.0, BF16, diffusers; Aryan V S, 'Optimizing diffusion for production-ready speeds - I', the baseline (H100, A100 80GB) |
+| `hf_blog/flux1_dev_bf16_quant_baseline` | FLUX.1-dev text-to-image, 1024x1024, 50 steps, guidance 3.5, BF16, diffusers; Hugging Face blog 'Exploring Quantization Backends in Diffusers', the BF16 row: time and peak memory (H100 80GB) |
 | `cogvideo/cogvideox_2b_t2v`, `cogvideox15_5b_t2v` | CogVideoX-2B (FP16) and CogVideoX1.5-5B (BF16) text-to-video, diffusers; the same README (A100, H100) |
 | `tensorrt_llm/llama31_8b_fp8_isl128_osl128`, `_isl128_osl4096`, `_isl500_osl2000`, `_isl1000_osl2000`, `_isl2048_osl2048`, `_isl5000_osl500`, `_isl20000_osl2000` | the same TensorRT-LLM offline throughput, Llama 3.1 8B FP8, TP 1, further ISL/OSL rows of the perf overview (H100, H200, GH200) |
 | `wan_video/wan22_t2v_a14b_480p`, `wan22_t2v_a14b_720p` | Wan2.2 text-to-video A14B, 480p / 720p; Wan2.2 README efficiency table (A100, H100) |

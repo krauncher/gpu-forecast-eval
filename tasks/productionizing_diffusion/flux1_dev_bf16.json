@@ -1,0 +1,35 @@
+{
+  "task": "productionizing_diffusion/flux1_dev_bf16",
+  "fields": {
+    "workload_type": "image_diffusion_inference",
+    "mode": "inference",
+    "framework": "pytorch",
+    "inference_engine": "diffusers",
+    "precision": "bf16",
+    "params_billions": 11.9,
+    "batch_size": 1,
+    "cpu_only": false
+  },
+  "sources": {
+    "classification": "labelled from the task code, 2026-11-24 (params_billions: the FLUX.1-dev transformer, 11.90 B counted on meta tensors from the config; text encoders and VAE not counted, as for SDXL's UNet); inference_engine diffusers: FluxPipeline"
+  },
+  "measurements": [
+    {
+      "id": "productionizing-diffusion-flux-baseline",
+      "independent": true,
+      "source": "Aryan V S, 'Optimizing diffusion for production-ready speeds - I' (a-r-r-o-w.github.io/blog/3_blossom/00001_productionizing_diffusion-1; code github.com/a-r-r-o-w/productionizing-diffusion), section 'Establishing a baseline': 'This takes `15.815` seconds on an A100 80GB and `6.936` seconds on an H100 with my environment setup.'",
+      "date": "post dated 2025-12-29, written July 2025; torch 2.6, CUDA 12.4 or 12.8; diffusers version not stated",
+      "hardware": "'an A100 80GB' and 'an H100', form factor and power not stated; host not stated",
+      "anchor_gpu": "h100_sxm",
+      "anchor_compute_sec": 6.936,
+      "anchor_compute_sec_note": "one image, 28 steps, the whole pipe() call after two warm-up calls, one timed run between CUDA events; published time taken as the compute time: external sources are treated as pure compute time (stand convention, 2026-10-23). 'H100' taken as the SXM card (the post's cost section prices H100 SXM)",
+      "compute_ratio": {
+        "h100_sxm": 1.0,
+        "a100_sxm_80": 2.2801
+      },
+      "compute_ratio_note": "time[A100 80GB] / time[H100] = 15.815 / 6.936; 'A100 80GB' taken as the SXM card; one timed run per card",
+      "vram_gb_at_most": 80,
+      "vram_gb_at_most_note": "the run completed on 80 GB cards"
+    }
+  ]
+}
